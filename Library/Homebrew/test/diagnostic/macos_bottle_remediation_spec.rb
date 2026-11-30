@@ -9,22 +9,18 @@ RSpec.describe Homebrew::Diagnostic::Checks do
   describe "#macos_bottle_remediation" do
     it "recommends MacPorts binaries on outdated Intel macOS" do
       expect(checks.macos_bottle_remediation(MacOSVersion.new("13"), intel: true)).to eq <<~EOS
-        Homebrew no longer builds bottles for this configuration.
+        IntelBrew no longer builds bottles for this configuration.
         Consider MacPorts, which provides binary packages for this macOS version:
           https://www.macports.org
       EOS
     end
 
-    it "recommends MacPorts binaries on Intel Sequoia" do
-      expect(checks.macos_bottle_remediation(MacOSVersion.new("15.7"), intel: true))
-        .to include("MacPorts")
+    it "does not recommend alternatives on supported Intel Sequoia" do
+      expect(checks.macos_bottle_remediation(MacOSVersion.new("15.7"), intel: true)).to be_nil
     end
 
-    it "explains bottle availability without recommending a replacement on Intel Tahoe" do
-      expect(checks.macos_bottle_remediation(MacOSVersion.new("26.1"), intel: true)).to eq <<~EOS
-        Homebrew no longer builds bottles for this configuration.
-        Existing bottles may still work, but updated formulae may build from source.
-      EOS
+    it "does not recommend alternatives on supported Intel Tahoe" do
+      expect(checks.macos_bottle_remediation(MacOSVersion.new("26.1"), intel: true)).to be_nil
     end
 
     it "recommends MacPorts binaries on outdated Apple Silicon macOS" do

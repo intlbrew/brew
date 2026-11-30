@@ -96,7 +96,12 @@ homebrew-package-setup() {
   local homebrew_pkg_user user_home_dir first_entry
   unset CDPATH DEVELOPER_DIR HOMEBREW_PKG_USER_PLIST
   export LC_ALL=C
-  homebrew_directory=/opt/homebrew
+  if [[ "$(uname -m)" == "x86_64" ]]
+  then
+    homebrew_directory=/usr/local
+  else
+    homebrew_directory=/opt/homebrew
+  fi
   # Both installer scripts use these directories after setup.
   # shellcheck disable=SC2034
   directories=(Caskroom Cellar Frameworks bin etc include lib opt sbin share var var/homebrew var/homebrew/linked)

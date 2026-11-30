@@ -95,10 +95,10 @@ module OS
     end.freeze
   end
 
-  default_issues_url = if OS.linux? || (OS.mac? && Hardware::CPU.arm? &&
+  default_issues_url = if OS.linux? || (OS.mac? && (Hardware::CPU.arm? || Hardware::CPU.intel?) &&
                                        !OS::Mac.version.prerelease? && !OS::Mac.version.outdated_release? &&
                                        ARGV.none? { |arg| arg.start_with?("--cc=") })
-    "https://docs.brew.sh/Troubleshooting"
+    "https://github.com/intlbrew/brew/issues"
   end
   DEFAULT_ISSUES_URL = T.let(default_issues_url.freeze, T.nilable(String))
   private_constant :DEFAULT_ISSUES_URL

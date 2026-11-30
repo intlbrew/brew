@@ -159,7 +159,7 @@ module Homebrew
         dispatch_time = Time.now
         ohai "Triggering release workflow for #{new_version}..."
         begin
-          GitHub.workflow_dispatch_event("Homebrew", "brew", release_workflow, "main", tag: new_version)
+          GitHub.workflow_dispatch_event("intlbrew", "brew", release_workflow, "main", tag: new_version)
         rescue *GitHub::API::ERRORS => e
           odie "Unable to trigger workflow: #{e.message}!"
         end
@@ -169,7 +169,7 @@ module Homebrew
 
         puts
         ohai "Release created at:"
-        releases_page_url = "https://github.com/Homebrew/brew/releases"
+        releases_page_url = "https://github.com/intlbrew/brew/releases"
         release_url = begin
           latest_matching_release(new_version)&.fetch("html_url", nil) || releases_page_url
         rescue *GitHub::API::ERRORS => e

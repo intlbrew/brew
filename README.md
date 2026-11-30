@@ -1,11 +1,19 @@
-# 🍺 Homebrew
+# 🍺 IntelBrew (Homebrew x86-64 macOS Port)
 
-[![Latest GitHub release](https://img.shields.io/github/release/Homebrew/brew.svg)](https://github.com/Homebrew/brew/releases)
-[![BSD-2-Clause License](https://img.shields.io/github/license/Homebrew/brew)](https://github.com/Homebrew/brew/blob/HEAD/LICENSE.txt)
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/homebrew?label=GitHub%20Sponsors)](https://github.com/sponsors/Homebrew)
-[![Open Collective backers and sponsors](https://img.shields.io/opencollective/all/homebrew?label=Open%20Collective)](https://opencollective.com/homebrew)
+> [!WARNING]
+> **Unofficial macOS x86-64 Port / Fork**
+>
+> This is **IntelBrew** (`intlbrew/brew`), an **unofficial community fork** of [Homebrew](https://github.com/Homebrew/brew) maintained to preserve macOS Intel (`x86_64`) support (including Intel Hackintosh systems) after upstream Homebrew deprecated and dropped Intel macOS support.
+>
+> - **Not affiliated with or supported by official Homebrew.** Do **not** file issues or pull requests with upstream `Homebrew/brew` or `Homebrew/homebrew-core` for issues encountered in IntelBrew; use [`intlbrew/brew`](https://github.com/intlbrew/brew/issues) and [`intlbrew/homebrew-core`](https://github.com/intlbrew/homebrew-core/issues) instead.
+> - Defaults to [`intlbrew/brew`](https://github.com/intlbrew/brew) and [`intlbrew/homebrew-core`](https://github.com/intlbrew/homebrew-core) with Intel bottle releases hosted on GitHub Releases.
 
-See [Homebrew's homepage at `brew.sh`](https://brew.sh) for installation instructions, what homebrew does, packages, `brew bundle` and more.
+---
+
+[![Latest GitHub release](https://img.shields.io/github/release/intlbrew/brew.svg)](https://github.com/intlbrew/brew/releases)
+[![BSD-2-Clause License](https://img.shields.io/github/license/intlbrew/brew)](https://github.com/intlbrew/brew/blob/HEAD/LICENSE.txt)
+
+See upstream [Homebrew's homepage at `brew.sh`](https://brew.sh) for general background on how Homebrew works.
 
 <img src="https://brew.sh/assets/img/brew-install.gif" alt="Homebrew install demo" width="580" height="424">
 
@@ -44,10 +52,10 @@ Second, read the [Troubleshooting Checklist](https://docs.brew.sh/Troubleshootin
 
 **If you don't read these it will take us far longer to help you with your problem.**
 
-After this, if you still need help, please ask in
-[Homebrew/discussions](https://github.com/orgs/Homebrew/discussions)
-or follow (and **read**) the
-[Homebrew/brew new issue chooser](https://github.com/Homebrew/brew/issues/new/choose).
+After this, if you still need help, please open an issue on
+[intlbrew/brew](https://github.com/intlbrew/brew/issues) or
+[intlbrew/homebrew-core](https://github.com/intlbrew/homebrew-core/issues).
+Please do **not** report IntelBrew issues to upstream Homebrew.
 
 ## 💬 Social
 

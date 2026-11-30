@@ -56,6 +56,8 @@ module Homebrew
           end
 
           hash["bottle_rebuild"] = hash.dig("bottle", "stable", "rebuild")
+          root_url = hash.dig("bottle", "stable", "root_url")
+          hash["bottle_root_url"] = root_url if root_url.present? && root_url != HOMEBREW_BOTTLE_DEFAULT_DOMAIN
 
           conflicts_with = hash["conflicts_with"] || []
           conflicts_with_reasons = hash["conflicts_with_reasons"] || []

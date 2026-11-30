@@ -38,7 +38,7 @@ macos_version_name() {
     echo "monterey"
   elif [[ "${HOMEBREW_MACOS_VERSION_NUMERIC}" -ge "110000" ]]
   then
-    # odisabled: remove support for Big Sur and macOS x86_64 September (or later) 2027
+    # odisabled: remove support for Big Sur September (or later) 2027
     echo "big_sur"
   fi
 }

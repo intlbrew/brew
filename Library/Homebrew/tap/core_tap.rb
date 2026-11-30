@@ -28,6 +28,11 @@ class CoreTap < AbstractCoreTap
     super
   end
 
+  sig { override.returns(String) }
+  def default_remote
+    HOMEBREW_CORE_DEFAULT_GIT_REMOTE
+  end
+
   sig { override.returns(T.nilable(String)) }
   def remote
     return super if Homebrew::EnvConfig.no_install_from_api?

@@ -342,8 +342,21 @@ esac
 
 setup_curl
 
-HOMEBREW_API_DEFAULT_DOMAIN="https://formulae.brew.sh/api"
+HOMEBREW_API_DEFAULT_DOMAIN="https://intlbrew.github.io/formulae.brew.sh/api"
 HOMEBREW_BOTTLE_DEFAULT_DOMAIN="https://ghcr.io/v2/homebrew/core"
+
+# IntelBrew defaults to reading formulae directly from intlbrew/homebrew-core
+# unless the user explicitly opts into a custom API domain.
+if [[ -z "${HOMEBREW_NO_INSTALL_FROM_API:-}" && -z "${HOMEBREW_API_DOMAIN:-}" && -z "${HOMEBREW_TESTS:-}" ]]
+then
+  export HOMEBREW_NO_INSTALL_FROM_API="1"
+fi
+
+# Disable upstream Homebrew analytics by default for this unofficial fork.
+if [[ -z "${HOMEBREW_NO_ANALYTICS:-}" && -z "${HOMEBREW_TESTS:-}" ]]
+then
+  export HOMEBREW_NO_ANALYTICS="1"
+fi
 
 for VAR in HOMEBREW_API_DOMAIN HOMEBREW_ARTIFACT_DOMAIN HOMEBREW_BOTTLE_DOMAIN HOMEBREW_PIP_INDEX_URL
 do
@@ -568,14 +581,14 @@ then
   export HOMEBREW_RUBY_WARNINGS="-W1"
 fi
 
-export HOMEBREW_BREW_DEFAULT_GIT_REMOTE="https://github.com/Homebrew/brew"
+export HOMEBREW_BREW_DEFAULT_GIT_REMOTE="https://github.com/intlbrew/brew"
 if [[ -z "${HOMEBREW_BREW_GIT_REMOTE}" ]]
 then
   HOMEBREW_BREW_GIT_REMOTE="${HOMEBREW_BREW_DEFAULT_GIT_REMOTE}"
 fi
 export HOMEBREW_BREW_GIT_REMOTE
 
-export HOMEBREW_CORE_DEFAULT_GIT_REMOTE="https://github.com/Homebrew/homebrew-core"
+export HOMEBREW_CORE_DEFAULT_GIT_REMOTE="https://github.com/intlbrew/homebrew-core"
 if [[ -z "${HOMEBREW_CORE_GIT_REMOTE}" ]]
 then
   HOMEBREW_CORE_GIT_REMOTE="${HOMEBREW_CORE_DEFAULT_GIT_REMOTE}"

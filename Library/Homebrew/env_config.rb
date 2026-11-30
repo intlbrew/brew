@@ -65,7 +65,7 @@ module Homebrew
         description:  "Use this URL as the download mirror for Homebrew JSON API. " \
                       "If metadata files at that URL are temporarily unavailable, " \
                       "the default API domain will be used as a fallback mirror.",
-        default_text: "`https://formulae.brew.sh/api`.",
+        default_text: "`https://intlbrew.github.io/formulae.brew.sh/api`.",
         default:      HOMEBREW_API_DEFAULT_DOMAIN,
       },
       HOMEBREW_ARCH:                             {
@@ -164,7 +164,7 @@ module Homebrew
         default:      HOMEBREW_BOTTLE_DEFAULT_DOMAIN,
       },
       HOMEBREW_BREW_GIT_REMOTE:                  {
-        description: "Use this URL as the Homebrew/brew `git`(1) remote.",
+        description: "Use this URL as the `intlbrew/brew` `git`(1) remote.",
         default:     HOMEBREW_BREW_DEFAULT_GIT_REMOTE,
       },
       HOMEBREW_BROWSER:                          {
@@ -276,8 +276,8 @@ module Homebrew
         disabled_by: :HOMEBREW_NO_COLOR,
       },
       HOMEBREW_CORE_GIT_REMOTE:                  {
-        description:  "Use this URL as the Homebrew/homebrew-core `git`(1) remote.",
-        default_text: "`https://github.com/Homebrew/homebrew-core`.",
+        description:  "Use this URL as the `intlbrew/homebrew-core` `git`(1) remote.",
+        default_text: "`https://github.com/intlbrew/homebrew-core`.",
         default:      HOMEBREW_CORE_DEFAULT_GIT_REMOTE,
       },
       HOMEBREW_CURLRC:                           {

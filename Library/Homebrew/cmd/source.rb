@@ -26,7 +26,7 @@ module Homebrew
       sig { override.void }
       def run
         if args.no_named?
-          Utils::Browser.open "https://github.com/Homebrew/brew"
+          Utils::Browser.open "https://github.com/intlbrew/brew"
           return
         end
 

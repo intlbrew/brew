@@ -86,20 +86,13 @@ RSpec.describe Homebrew::Diagnostic::Checks do
       )
     end
 
-    it "reports Tier 3 on Intel macOS" do
+    it "does not report unsupported on supported Intel macOS" do
       macos_version = MacOSVersion.new("26")
       allow(Hardware::CPU).to receive(:intel?).and_return(true)
       allow(OS::Mac).to receive_messages(version: macos_version, full_version: macos_version)
       allow(OS::Mac.version).to receive_messages(outdated_release?: false, prerelease?: false)
 
-      expect(checks.check_for_unsupported_macos).to have_attributes(
-        tier:        3,
-        text:        match("We do not provide support for this platform"),
-        remediation: have_attributes(text: <<~EOS),
-          Homebrew no longer builds bottles for this configuration.
-          Existing bottles may still work, but updated formulae may build from source.
-        EOS
-      )
+      expect(checks.check_for_unsupported_macos).to be_nil
     end
 
     it "preserves the remediation for outdated macOS on Intel" do

@@ -137,6 +137,10 @@ module Homebrew
         Policy.new(repository: HOMEBREW_CORE_REPO, repository_id: "52855516", owner_id: "1503512",
                    workflows:  %w[publish-commit-bottles.yml dispatch-build-bottle.yml dispatch-rebottle.yml],
                    refs:       { "refs/heads/main" => nil, "refs/heads/master" => core_master_cutoff }),
+        Policy.new(repository: INTLBREW_CORE_REPO, repository_id: "1475839079", owner_id: "362415207",
+                   workflows:  %w[build-intel-bottles.yml publish-commit-bottles.yml dispatch-build-bottle.yml
+                                  dispatch-rebottle.yml],
+                   refs:       { "refs/heads/main" => nil }),
         Policy.new(repository: BACKFILL_REPO, repository_id: "754716714", owner_id: "2314423",
                    workflows:  %w[backfill_signatures.yml],
                    refs:       { "refs/heads/main" => backfill_cutoff, "refs/heads/backfill" => backfill_cutoff }),

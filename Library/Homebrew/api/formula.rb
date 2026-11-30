@@ -47,7 +47,7 @@ module Homebrew
         path = Pathname(path).cleanpath
 
         git_head = formula.tap_git_head || "HEAD"
-        tap = formula.tap&.full_name || "Homebrew/homebrew-core"
+        tap = formula.tap&.remote_repository || "intlbrew/homebrew-core"
 
         download = Homebrew::API::SourceDownload.new(
           "https://raw.githubusercontent.com/#{tap}/#{git_head}/#{path}",

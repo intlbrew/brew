@@ -89,6 +89,7 @@ module Homebrew
       const :aliases, T::Array[String], default: []
       const :bottle_checksums, T::Array[T::Hash[Symbol, T.any(String, Symbol)]], default: []
       const :bottle_rebuild, Integer, default: 0
+      const :bottle_root_url, T.nilable(String)
       const :caveats, T.nilable(String)
       const :compatibility_version, T.nilable(Integer)
       const :conflicts, T::Array[[String, T::Hash[Symbol, String]]], default: []
@@ -162,6 +163,7 @@ module Homebrew
           "bottle_cellar"   => cellar,
           "bottle_checksum" => bottle_spec.checksum.to_s,
         }
+        bottle_hash["bottle_root_url"] = bottle_root_url if bottle_root_url.present?
         if (manifest_checksum = bottle_spec.manifest_checksum)
           bottle_hash["bottle_manifest_checksum"] = manifest_checksum.to_s
         end

@@ -20,6 +20,9 @@ module Homebrew
     HOMEBREW_CORE_REPO = "Homebrew/homebrew-core"
 
     # @api private
+    INTLBREW_CORE_REPO = "intlbrew/homebrew-core"
+
+    # @api private
     BACKFILL_REPO = "trailofbits/homebrew-brew-verify"
 
     # No backfill attestations after this date are considered valid.
@@ -143,7 +146,12 @@ module Homebrew
       digests = digests.uniq - prefetched_bundles.keys
       return if digests.empty?
 
-      [HOMEBREW_CORE_REPO, BACKFILL_REPO].each do |signing_repo|
+      signing_repos = [HOMEBREW_CORE_REPO, BACKFILL_REPO]
+      if formulae.any? { |f| f.bottle&.url&.start_with?("https://github.com/#{INTLBREW_CORE_REPO}/") }
+        signing_repos.unshift(INTLBREW_CORE_REPO)
+      end
+
+      signing_repos.each do |signing_repo|
         organisation = signing_organisation(signing_repo)
         listed = bulk_list_bundles(organisation, digests)
         digests.each do |digest|
@@ -431,6 +439,10 @@ module Homebrew
     sig { params(bottle: Bottle).returns(T::Hash[String, T.untyped]) }
     def self.check_core_attestation(bottle)
       begin
+        if bottle.url.start_with?("https://github.com/#{INTLBREW_CORE_REPO}/")
+          return check_attestation(bottle, INTLBREW_CORE_REPO)
+        end
+
         # Ideally, we would also constrain the signing workflow here, but homebrew-core
         # currently uses multiple signing workflows to produce bottles
         # (e.g. `dispatch-build-bottle.yml`, `dispatch-rebottle.yml`, etc.).

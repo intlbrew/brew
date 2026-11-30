@@ -25,6 +25,8 @@ module Homebrew
         bottle_specification.root_url(
           if Homebrew::EnvConfig.bottle_domain_custom?
             Homebrew::EnvConfig.bottle_domain
+          elsif formula_struct.bottle_root_url.present?
+            formula_struct.bottle_root_url
           else
             HOMEBREW_BOTTLE_DEFAULT_DOMAIN
           end,

@@ -152,23 +152,15 @@ module Homebrew
 
       sig { params(version: MacOSVersion, intel: T::Boolean).returns(T.nilable(String)) }
       def macos_bottle_remediation(version, intel:)
-        return if !intel && !version.outdated_release?
+        return if intel && !version.outdated_release?
+        return if !version.outdated_release?
         return if version > :tahoe
 
-        remediation = +"Homebrew no longer builds bottles for this configuration.\n"
-        # At the time of writing, MacPorts does not provide a full set of binary packages
-        # for Intel Tahoe:
-        # https://build.macports.org/builders/ports-26_x86_64-builder
-        remediation << if intel && version >= :tahoe
-          <<~EOS
-            Existing bottles may still work, but updated formulae may build from source.
-          EOS
-        else
-          <<~EOS
-            Consider MacPorts, which provides binary packages for this macOS version:
-              #{Formatter.url("https://www.macports.org")}
-          EOS
-        end
+        remediation = +"IntelBrew no longer builds bottles for this configuration.\n"
+        remediation << <<~EOS
+          Consider MacPorts, which provides binary packages for this macOS version:
+            #{Formatter.url("https://www.macports.org")}
+        EOS
       end
 
       # Reports trusted roots and a script to remove them from a certificate bundle.

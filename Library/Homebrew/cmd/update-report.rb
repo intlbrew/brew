@@ -334,7 +334,7 @@ module Homebrew
         end
 
         if initial_revision != current_revision
-          warn_if_branch_not_updated("Homebrew/brew", GitRepository.new(HOMEBREW_REPOSITORY), current_revision)
+          warn_if_branch_not_updated("intlbrew/brew", GitRepository.new(HOMEBREW_REPOSITORY), current_revision)
         end
         # Unlike the reports above, include the core taps as `update.sh` also
         # updates their Git repositories when installing from the API.
@@ -392,7 +392,7 @@ module Homebrew
 
         puts <<~EOS unless new_version.patch.to_i.zero?
           The #{new_tag} changelog can be found at:
-            #{Formatter.url("https://github.com/Homebrew/brew/releases/tag/#{new_tag}")}
+            #{Formatter.url("https://github.com/intlbrew/brew/releases/tag/#{new_tag}")}
         EOS
         # The command that auto-updated prints its own output next.
         puts if args.auto_update?
@@ -502,7 +502,9 @@ module Homebrew
         return if Settings.read("installfromapimessage") == "true"
 
         no_install_from_api_set = Homebrew::EnvConfig.no_install_from_api? &&
-                                  !Homebrew::EnvConfig.automatically_set_no_install_from_api?
+                                  !Homebrew::EnvConfig.automatically_set_no_install_from_api? &&
+                                  Homebrew::EnvConfig.user_set_variable?(:HOMEBREW_NO_INSTALL_FROM_API) &&
+                                  Homebrew::EnvConfig.api_domain != HOMEBREW_API_DEFAULT_DOMAIN
         return unless no_install_from_api_set
 
         ohai "You have `$HOMEBREW_NO_INSTALL_FROM_API` set"

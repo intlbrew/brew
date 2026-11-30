@@ -210,7 +210,7 @@ RSpec.describe Homebrew::Cmd::UpdateReport do
 
         expect(update_report).to receive(:puts).with(/^No changes to formulae/).ordered
         expect(update_report).to receive(:warn_if_branch_not_updated)
-          .with("Homebrew/brew", an_instance_of(GitRepository), "d" * 40)
+          .with("intlbrew/brew", an_instance_of(GitRepository), "d" * 40)
           .ordered
         expect(update_report).to receive(:puts).with(no_args).ordered
 
@@ -238,7 +238,7 @@ RSpec.describe Homebrew::Cmd::UpdateReport do
             No changes to formulae or casks.
 
             The 1.0.1 changelog can be found at:
-              https://github.com/Homebrew/brew/releases/tag/1.0.1
+              https://github.com/intlbrew/brew/releases/tag/1.0.1
 
           EOS
         end
@@ -250,7 +250,7 @@ RSpec.describe Homebrew::Cmd::UpdateReport do
             Reset taps to point to the correct remote branches by running `brew tap --repair`
 
             The 1.0.1 changelog can be found at:
-              https://github.com/Homebrew/brew/releases/tag/1.0.1
+              https://github.com/intlbrew/brew/releases/tag/1.0.1
 
           EOS
         end
@@ -260,7 +260,7 @@ RSpec.describe Homebrew::Cmd::UpdateReport do
             No changes to formulae or casks.
 
             The 1.0.1 changelog can be found at:
-              https://github.com/Homebrew/brew/releases/tag/1.0.1
+              https://github.com/intlbrew/brew/releases/tag/1.0.1
           EOS
         end
       end

@@ -78,6 +78,28 @@ RSpec.describe Homebrew::API::FormulaStruct do
       )
     end
 
+    it "serializes a bottle's custom root_url when present", :needs_macos do
+      struct = Homebrew::API::FormulaStruct.new(
+        desc:                 "sample formula",
+        executables:          [],
+        homepage:             "https://example.com",
+        license:              "MIT",
+        ruby_source_checksum: "abc123",
+        stable_version:       "1.0.0",
+        bottle_root_url:      "https://github.com/intlbrew/homebrew-core/releases/download/bottles",
+        bottle_checksums:     [{ cellar: :any_skip_relocation, sequoia: "checksum2" }],
+      )
+
+      expect(struct.serialize_bottle(bottle_tag: Utils::Bottles::Tag.from_symbol(:sequoia))).to eq(
+        {
+          "bottle_tag"      => nil,
+          "bottle_cellar"   => nil,
+          "bottle_checksum" => "checksum2",
+          "bottle_root_url" => "https://github.com/intlbrew/homebrew-core/releases/download/bottles",
+        },
+      )
+    end
+
     it "serializes bottle with all tag" do
       all_struct = build_formula_struct([{ cellar: :any_skip_relocation, all: "checksum1" }])
       all_struct_result = {
